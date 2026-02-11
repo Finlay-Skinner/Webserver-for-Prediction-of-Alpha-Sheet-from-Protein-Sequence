@@ -3,7 +3,7 @@ import "../styles/inputPage.css";
 
 export default function InputPage() {
     return (
-        <div className="inputPageBody">
+        <div>
             {/* Adds the navigation bar to the top of the page (from the NavBar component) */}
             <NavBar />
 
@@ -16,7 +16,12 @@ export default function InputPage() {
                 <div className="inputPageContent">
                     {/* The input form */}
                     <section className="inputForm">
-                        <p>Input form will go here.</p>
+                        <textarea
+                            className="textBox"
+                            name="proteinSequence"
+                            type="text"
+                            placeholder="Enter a protein sequence"
+                        />
                     </section>
 
                     {/* The results of the prediction */}

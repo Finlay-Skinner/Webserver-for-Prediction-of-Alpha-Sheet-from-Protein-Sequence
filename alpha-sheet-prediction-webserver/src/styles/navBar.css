@@ -1,0 +1,27 @@
+.navBar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #86AEAF;
+    padding: 10px 20px;
+}
+
+.navBar-Left .navBarLinks {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    gap: 10px;
+}
+
+.navBar-Right {
+    display: flex;
+    align-items: center;
+}
+
+.navBarLinks {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+}

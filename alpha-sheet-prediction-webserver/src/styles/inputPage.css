@@ -1,8 +1,11 @@
-.inputPageBody {}
-
 .inputPageHeader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     text-align: center;
     margin: 20px;
+    margin-bottom: 50px;
 }
 
 .pageTitle {
@@ -10,6 +13,8 @@
     margin: 10px;
     padding: 10px;
     background-color: white;
+    margin-bottom: 50px;
+    width: 25%;
 }
 
 .inputPageContent {
@@ -21,17 +26,25 @@
 }
 
 .inputForm {
-    border: 2px solid black;
-    margin: 10px;
-    padding: 10px;
-    background-color: white;
+    margin: 20px;
+    padding: 30px;
+    background-color: #C7E7E0;
+    width: 40%;
+    height: 75px;
+    margin-bottom: 30px;
+}
+
+.textBox {
     width: 80%;
+    height: 100%;
+    display: flex;
+    align-items: end;
 }
 
 .outputBox {
-    border: 2px solid black;
     margin: 10px;
-    padding: 10px;
-    background-color: white;
-    width: 80%;
+    padding: 30px;
+    background-color: #C7E7E0;
+    width: 70%;
+    height: 250px;
 }
