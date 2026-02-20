@@ -3,15 +3,30 @@
     justify-content: space-between;
     align-items: center;
     background-color: #86AEAF;
-    padding: 10px 20px;
 }
 
-.navBar-Left .navBarLinks {
+.navBar-Left ul {
     display: flex;
     align-items: center;
-    margin: 0;
-    padding: 0;
-    gap: 10px;
+}
+
+ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    display: flex;
+    padding: 20px 15px;
+    padding-left: 10px;
+    align-items: center;
+}
+
+ul li a:hover:not(.active) {
+    background-color: #86AF9C;
+}
+
+ul li a.active {
+    background-color: #679B83;
+    /* or #869AAF, test with buttons */
 }
 
 .navBar-Right {
@@ -19,9 +34,16 @@
     align-items: center;
 }
 
-.navBarLinks {
+ul {
     list-style: none;
     display: flex;
     margin: 0;
     padding: 0;
+    overflow: hidden;
+}
+
+.icon {
+    width: 20px;
+    height: 20px;
+    margin-right: 5px;
 }

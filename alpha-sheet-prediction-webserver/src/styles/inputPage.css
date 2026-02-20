@@ -5,16 +5,22 @@
     justify-content: center;
     text-align: center;
     margin: 20px;
-    margin-bottom: 50px;
+    margin-bottom: 25px;
+    font-size: 20px;
 }
 
 .pageTitle {
-    border: 2px solid black;
     margin: 10px;
     padding: 10px;
-    background-color: white;
-    margin-bottom: 50px;
-    width: 25%;
+    background-color: none;
+    margin-bottom: 25px;
+    font-size: 50px;
+}
+
+.titleIcon {
+    width: 40px;
+    height: 40px;
+    margin: 0px;
 }
 
 .inputPageContent {
@@ -26,19 +32,29 @@
 }
 
 .inputForm {
-    margin: 20px;
-    padding: 30px;
+    padding: 25px;
     background-color: #C7E7E0;
-    width: 40%;
+    width: 50%;
     height: 75px;
-    margin-bottom: 30px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 }
 
 .textBox {
-    width: 80%;
+    width: 85%;
     height: 100%;
     display: flex;
     align-items: end;
+    resize: none;
+    border: none;
+    font-size: 16px;
+    border-radius: 5px;
+}
+
+.textBox:focus {
+    outline: none;
+    box-shadow: 0 0 2px rgba(0, 0, 0, 0.2);
 }
 
 .outputBox {
@@ -47,4 +63,6 @@
     background-color: #C7E7E0;
     width: 70%;
     height: 250px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 }

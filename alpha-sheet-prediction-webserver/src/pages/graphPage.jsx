@@ -1,4 +1,3 @@
-import NavBar from "../components/navBar";
 
 export default function GraphPage() {
     return (
@@ -6,7 +5,6 @@ export default function GraphPage() {
             <head>
                 <title>Graph Page</title>
             </head>
-            <NavBar />
             <div>
                 <h1>Graph Page</h1>
                 <p>This is where you can view the graphs for sheet prediction results.</p>
