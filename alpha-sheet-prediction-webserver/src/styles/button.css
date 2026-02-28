@@ -1,0 +1,26 @@
+button {
+    background-color: #AF8786;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.2);
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif, sans-serif;
+}
+
+button:hover {
+    background-color: #9B6967;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+button:active {
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.predictionButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 15%;
+    height: 40%;
+    font-size: 18px;
+}

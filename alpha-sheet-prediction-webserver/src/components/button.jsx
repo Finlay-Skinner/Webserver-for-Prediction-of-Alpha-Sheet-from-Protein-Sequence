@@ -1,9 +1,9 @@
 import "../styles/button.css";
 
-export default function Button({ onClick, children }) {
+export default function Button({ onClick, customButton, text }) {
     return (
-        <button onClick={onClick} className="customButton">
-            {children}
+        <button onClick={onClick} className={customButton}>
+            {text}
         </button>
     );
 }

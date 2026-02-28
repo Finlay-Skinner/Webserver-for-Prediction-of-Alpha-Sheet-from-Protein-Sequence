@@ -1,5 +1,6 @@
 import "../styles/inputPage.css";
 import MoleculeIcon from "../assets/molecule.png";
+import Button from "../components/button";
 
 export default function InputPage() {
     return (
@@ -19,6 +20,7 @@ export default function InputPage() {
                             type="text"
                             placeholder="Enter a protein sequence"
                         />
+                        <Button customButton={"predictionButton"} text="Predict" onClick={() => alert("Prediction functionality not implemented yet!")} />
                     </section>
 
                     {/* The results of the prediction */}
