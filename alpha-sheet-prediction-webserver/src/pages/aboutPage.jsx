@@ -28,7 +28,9 @@ export default function AboutPage() {
                         <p>Alpha-sheet structures play a crucial role in the folding and function of proteins. Accurate prediction of these structures can provide insights into protein behavior and aid in drug discovery and other applications in biotechnology.</p>
                     </section>
 
-                    <Button customButton={"startButton"} text="Get Started" onClick={() => <NavLink to="/" end />} />
+                    <NavLink to="/" className="startLink">
+                        <Button customButton={"startButton"} text={"Get Started"} />
+                    </NavLink>
                 </div>
             </main>
         </div>
