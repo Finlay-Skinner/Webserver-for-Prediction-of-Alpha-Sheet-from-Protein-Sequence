@@ -1,5 +1,6 @@
 import "../styles/inputPage.css";
 import MoleculeIcon from "../assets/molecule.png";
+import DownloadIcon from "../assets/direct-download.png";
 import Button from "../components/button";
 
 export default function InputPage() {
@@ -25,7 +26,14 @@ export default function InputPage() {
 
                     {/* The results of the prediction */}
                     <section className="outputBox">
-                        <p>Results will be displayed here after prediction.</p>
+                        <div className="outputArea">
+                            <p className="outputText">Prediction results will be displayed here after you click the "Predict" button.</p>
+                        </div>
+
+                        <div className="outputInteraction">
+                            <img src={DownloadIcon} alt="Download Icon" className="downloadIcon" onClick={() => alert("Download functionality not implemented yet!")} />
+                            <Button customButton={"displayGraph"} text="Ramachandran Plot" onClick={() => alert("Graph functionality not implemented yet!")} />
+                        </div>
                     </section>
                 </div>
             </main>

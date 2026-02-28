@@ -63,10 +63,43 @@
 
 .outputBox {
     margin: 10px;
-    padding: 30px;
+    padding-left: 30px;
+    padding-right: 30px;
+    padding-bottom: 30px;
+    padding-top: 15px;
     background-color: #C7E7E0;
     width: 70%;
-    height: 250px;
+    height: 350px;
     border-radius: 10px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.outputArea {
+    background-color: white;
+    width: 100%;
+    height: 80%;
+    border-radius: 5px;
+}
+
+.outputInteraction {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 20px;
+    margin: 10px;
+}
+
+.downloadIcon {
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+}
+
+.downloadIcon:hover {
+    opacity: 0.6;
+}
+
+.downloadIcon:active {
+    transform: scale(0.9);
+    opacity: 0.7;
 }

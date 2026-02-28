@@ -10,10 +10,12 @@ button {
 button:hover {
     background-color: #9B6967;
     box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
 }
 
 button:active {
     box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+    transform: translateY(2px);
 }
 
 .predictionButton {
@@ -23,4 +25,24 @@ button:active {
     width: 15%;
     height: 40%;
     font-size: 18px;
+}
+
+.displayGraph {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 15%;
+    height: 20%;
+    font-size: 18px;
+    margin: 10px;
+}
+
+.startButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30%;
+    height: 40px;
+    font-size: 18px;
+    margin-top: 10px;
 }
