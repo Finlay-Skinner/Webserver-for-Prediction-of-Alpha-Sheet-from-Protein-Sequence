@@ -12,7 +12,6 @@ export default function NavBar() {
                     <ul>
                         <li><NavLink to="/" end><img src={homeLogo} className="icon" alt="Home" />Input</NavLink></li>
                         <li><NavLink to="/about"><img src={aboutLogo} className="icon" alt="About" />About</NavLink></li>
-                        <li><NavLink to="/graph">Graph</NavLink></li>
                     </ul>
                 </div>
                 <div className="navBar-Right">

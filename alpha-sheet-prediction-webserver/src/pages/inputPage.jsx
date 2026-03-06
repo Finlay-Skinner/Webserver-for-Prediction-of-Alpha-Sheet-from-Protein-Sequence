@@ -32,7 +32,8 @@ export default function InputPage() {
 
                         <div className="outputInteraction">
                             <img src={DownloadIcon} alt="Download Icon" className="downloadIcon" onClick={() => alert("Download functionality not implemented yet!")} />
-                            <Button customButton={"displayGraph"} text="Other Plot" onClick={() => alert("Graph functionality not implemented yet!")} />
+                            <Button customButton={"displayGraph"} text="Amino Acid Propensity" onClick={() => alert("Graph functionality not implemented yet!")} />
+                            <Button customButton={"displayGraph"} text="CDF" onClick={() => alert("Graph functionality not implemented yet!")} />
                             <Button customButton={"displayGraph"} text="Ramachandran Plot" onClick={() => alert("Graph functionality not implemented yet!")} />
                         </div>
                     </section>
