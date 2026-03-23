@@ -1,14 +1,19 @@
+import { useState } from "react";
 import "../styles/inputPage.css";
 import MoleculeIcon from "../assets/molecule.png";
 import DownloadIcon from "../assets/direct-download.png";
 import Button from "../components/button";
 
 export default function InputPage() {
+    const [proteinSequence, setProteinSequence] = useState("");
+
+
+
     return (
         <div>
             <main>
                 <header className="inputPageHeader">
-                    <h1 className="pageTitle"><img src={MoleculeIcon} alt="Molecule Icon" className="titleIcon" /> Input Page <img src={MoleculeIcon} alt="Molecule Icon" className="titleIcon" /></h1>
+                    <h1 className="pageTitle"><img src={MoleculeIcon} alt="Molecule Icon" className="titleIcon" /> Alpha-Sheet Prediction <img src={MoleculeIcon} alt="Molecule Icon" className="titleIcon" /></h1>
                     <p>This is where you can input your protein sequence for alpha-sheet prediction.</p>
                 </header>
 

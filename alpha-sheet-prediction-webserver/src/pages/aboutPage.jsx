@@ -7,7 +7,7 @@ export default function AboutPage() {
         <div>
             <main>
                 <header className="aboutPageHeader">
-                    <h1 className="pageTitle">Alpha Sheet Prediction</h1>
+                    <h1 className="pageTitle">About</h1>
                 </header>
 
                 <div className="aboutPageContent">
@@ -31,7 +31,7 @@ export default function AboutPage() {
                                 </li>
                                 <li className="buttonListItem">
                                     <h4>CDF</h4>
-                                    Shows the distribution of scores across the protein sequence.
+                                    Shows how many sequence segments have a given propensity score or lower, letting you see how common high α-sheet–like scores are.
                                 </li>
                                 <li className="buttonListItem">
                                     <h4>Ramachandran Plot</h4>
