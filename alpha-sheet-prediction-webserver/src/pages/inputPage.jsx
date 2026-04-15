@@ -9,7 +9,6 @@ export default function InputPage() {
     const [predictionResult, setPredictionResult] = useState("");
 
     const handlePrediction = async () => {
-        // Simulate an API call to the backend
         const response = await fetch("http://localhost:3001/predict", {
             method: "POST",
             headers: {
@@ -17,6 +16,29 @@ export default function InputPage() {
             },
             body: JSON.stringify({ sequence: proteinSequence })
         });
+
+        //Log error message if something goes wrong with the prediction request
+        if (!response.ok) {
+            const errorData = await response.json();
+            console.error("Error in prediction:", errorData.error);
+            return;
+        }
+
+        //Basic validation for the input sequence
+        if (proteinSequence === "") {
+            alert("Please enter a protein sequence before clicking Predict.");
+            return;
+        }
+
+        if (proteinSequence.length < 7) { //CHANGE THIS VALUE WHEN THE DIFFERENT WINDOW LENGTHS IS IMPLEMENTED
+            alert("Please enter a protein sequence that is at least 5 amino acids long.");
+            return;
+        }
+
+        if (!/^[ACDEFGHIKLMNPQRSTVWYacdefghiklmnpqrstvwy]+$/.test(proteinSequence)) {
+            alert("Please enter a valid protein sequence containing only the 20 standard amino acids (ACDEFGHIKLMNPQRSTVWY).");
+            return;
+        }
 
         const data = await response.json();
         setPredictionResult(data.result);

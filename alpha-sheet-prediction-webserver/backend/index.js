@@ -68,15 +68,94 @@ const alphaL = new Map([
 app.post("/predict", (req, res) => {
     const { sequence } = req.body;
 
-    sequenceUpper = sequence.toUpperCase(); //Convert the input to capital letters
-    sequenceArray = sequenceUpper.split(""); //Split the sequence into an array of individual amino acids
+    const sequenceUpper = sequence.toUpperCase(); //Convert the input to capital letters
+    const sequenceArray = sequenceUpper.split(""); //Split the sequence into an array of individual amino acids
 
+    const windowLength = 7; //HAVE AN OPTION TO CHANGE THIS VALUE FOR DIFFERENT WINDOW LENGTHS
+    const CDFCutoff = 1.1; //(2% cutoff) HAVE AN OPTION TO CHANGE THIS VALUE FOR DIFFERENT CDF CUT-OFFS
+
+    //Console log all the data for testing purposes
     console.log("");
-    console.log(alphaR.get(sequenceArray[0]));
-    console.log("Received protein sequence for prediction:", sequenceUpper);
-    console.log(alphaR.get("T"));
+    console.log(`Received sequence: ${sequenceUpper}`);
+    for (let i = 0; i < sequenceArray.length; i++) {
+        console.log(`Residue ${i}: Amino Acid ${sequenceArray[i]}, aR Propensity: ${alphaR.get(sequenceArray[i])}, aL Propensity: ${alphaL.get(sequenceArray[i])}`);
+        console.log("");
+    };
 
-    //example output for now
+    //Sliding window array generation - Stores each window to be processed for prediction
+    const slidingWindows = [[]];
+
+    //Populates the sliding window array with a number of amino acids in the given sequence equal to the window length
+    for (let i = 0; i < sequenceArray.length; i++) {
+        if (i < windowLength) {
+            slidingWindows[0].push(sequenceArray[i]);
+        } else {
+            slidingWindows.push(sequenceArray.slice(i - windowLength + 1, i + 1));
+        }
+    };
+
+    //Console log the sliding windows for testing purposes
+    console.log("Generated sliding windows:");
+    for (let i = 0; i < slidingWindows.length; i++) {
+        console.log(`Window ${i}: ${slidingWindows[i].join("")}`);
+    };
+
+    const slidingWindowPropensitiesaR = ([]);
+    const slidingWindowPropensitiesaL = ([]);
+
+    //aR first calculation
+    for (let i = 0; i < slidingWindows.length; i++) {
+        propensity = 0;
+        for (let j = 0; j < slidingWindows[i].length; j++) {
+            if (j % 2 == 0) { //Even positions in the window are aR, odd positions are aL
+                propensity += alphaR.get(slidingWindows[i][j]);
+            } else {
+                propensity += alphaL.get(slidingWindows[i][j]);
+            }
+        }
+        slidingWindowPropensitiesaR[i] = propensity;
+    };
+
+    //aL first calculation
+    for (let i = 0; i < slidingWindows.length; i++) {
+        propensity = 0;
+        for (let j = 0; j < slidingWindows[i].length; j++) {
+            if (j % 2 == 0) { //Even positions in the window are aL, odd positions are aR
+                propensity += alphaL.get(slidingWindows[i][j]);
+            } else {
+                propensity += alphaR.get(slidingWindows[i][j]);
+            }
+        }
+        slidingWindowPropensitiesaL[i] = propensity;
+    };
+
+    console.log(slidingWindowPropensitiesaR);
+    console.log(slidingWindowPropensitiesaL);
+
+    //Compare the aR first propensities and the aL first propensities, taking the largest output of the two for each window
+    const finalPropensities = ([]);
+
+    for (let i = 0; i < slidingWindows.length; i++) {
+        if (slidingWindowPropensitiesaR[i] > slidingWindowPropensitiesaL[i]) {
+            finalPropensities[i] = slidingWindowPropensitiesaR[i];
+        } else {
+            finalPropensities[i] = slidingWindowPropensitiesaL[i];
+        }
+    };
+
+    console.log(finalPropensities);
+
+    //Compare the final propensities to the CDF cutoff to determine if the window is predicted to misfold into an alpha-sheet
+    for (let i = 0; i < finalPropensities.length; i++) {
+        if (finalPropensities[i] >= CDFCutoff) {
+            //ADD UI CHANGE FUNCTIONALITY HERE TO HIGHLIGHT THE WINDOW IN THE FRONTEND
+            console.log(`Window ${slidingWindows[i]} is predicted to misfold into an alpha-sheet.`);
+        } else {
+            console.log(`Window ${slidingWindows[i]} is not predicted to misfold into an alpha-sheet.`);
+        }
+    };
+
+    //Example output for now
     res.json({
         result: `Predicted alpha-sheet content for the sequence "${sequence}" is 42%.`
     });
