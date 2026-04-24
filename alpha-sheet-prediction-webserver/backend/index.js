@@ -75,12 +75,12 @@ app.post("/predict", (req, res) => {
     const CDFCutoff = 1.1; //(2% cutoff) HAVE AN OPTION TO CHANGE THIS VALUE FOR DIFFERENT CDF CUT-OFFS
 
     //Console log all the data for testing purposes
-    console.log("");
-    console.log(`Received sequence: ${sequenceUpper}`);
-    for (let i = 0; i < sequenceArray.length; i++) {
-        console.log(`Residue ${i}: Amino Acid ${sequenceArray[i]}, aR Propensity: ${alphaR.get(sequenceArray[i])}, aL Propensity: ${alphaL.get(sequenceArray[i])}`);
-        console.log("");
-    };
+    // console.log("");
+    // console.log(`Received sequence: ${sequenceUpper}`);
+    // for (let i = 0; i < sequenceArray.length; i++) {
+    //     console.log(`Residue ${i}: Amino Acid ${sequenceArray[i]}, aR Propensity: ${alphaR.get(sequenceArray[i])}, aL Propensity: ${alphaL.get(sequenceArray[i])}`);
+    //     console.log("");
+    // };
 
     //Sliding window array generation - Stores each window to be processed for prediction
     const slidingWindows = [[]];
@@ -100,12 +100,13 @@ app.post("/predict", (req, res) => {
         console.log(`Window ${i}: ${slidingWindows[i].join("")}`);
     };
 
-    const slidingWindowPropensitiesaR = ([]);
-    const slidingWindowPropensitiesaL = ([]);
+    const slidingWindowPropensitiesaR = [];
+    const slidingWindowPropensitiesaL = [];
 
     //aR first calculation
     for (let i = 0; i < slidingWindows.length; i++) {
         propensity = 0;
+        //Looks through all amino acid windows and adds either the aR or aL propensity values for each amino acid to the total depending on its location in the window
         for (let j = 0; j < slidingWindows[i].length; j++) {
             if (j % 2 == 0) { //Even positions in the window are aR, odd positions are aL
                 propensity += alphaR.get(slidingWindows[i][j]);
@@ -129,11 +130,8 @@ app.post("/predict", (req, res) => {
         slidingWindowPropensitiesaL[i] = propensity;
     };
 
-    console.log(slidingWindowPropensitiesaR);
-    console.log(slidingWindowPropensitiesaL);
-
     //Compare the aR first propensities and the aL first propensities, taking the largest output of the two for each window
-    const finalPropensities = ([]);
+    const finalPropensities = [];
 
     for (let i = 0; i < slidingWindows.length; i++) {
         if (slidingWindowPropensitiesaR[i] > slidingWindowPropensitiesaL[i]) {
@@ -143,20 +141,51 @@ app.post("/predict", (req, res) => {
         }
     };
 
-    console.log(finalPropensities);
+    const highPropensityWindows = [];
 
     //Compare the final propensities to the CDF cutoff to determine if the window is predicted to misfold into an alpha-sheet
     for (let i = 0; i < finalPropensities.length; i++) {
         if (finalPropensities[i] >= CDFCutoff) {
-            //ADD UI CHANGE FUNCTIONALITY HERE TO HIGHLIGHT THE WINDOW IN THE FRONTEND
-            console.log(`Window ${slidingWindows[i]} is predicted to misfold into an alpha-sheet.`);
-        } else {
-            console.log(`Window ${slidingWindows[i]} is not predicted to misfold into an alpha-sheet.`);
+            highPropensityWindows.push(slidingWindows[i]);
+        }
+    };
+
+    console.log(sequenceArray);
+    console.log("High Propensity Windows:", highPropensityWindows);
+
+    const startingAminoAcids = new Set();
+
+    //Gets the first amino acid of each high propensity window
+    for (let i = 0; i < highPropensityWindows.length; i++) {
+        startingAminoAcids.add(highPropensityWindows[i][0]);
+    };
+
+    console.log(startingAminoAcids);
+
+    const highlightedSequence = [];
+
+    //Finds the window in the sequence and highlights it in the frontend
+    for (let i = 0; i < sequenceArray.length; i++) {
+        if (startingAminoAcids.has(sequenceArray[i])) {
+            console.log(`Found a starting amino acid for a high propensity window at position ${i}: ${sequenceArray[i]}`);
+            for (let j = 0; j < highPropensityWindows.length; j++) {
+                const tempWindow = ([]);
+                for (let k = 0; k < windowLength; k++) {
+                    tempWindow.push(sequenceArray[i + k]);
+                };
+                if (tempWindow.join("") === highPropensityWindows[j].join("")) {
+                    console.log(`Found a corresponding window ${tempWindow.join("")} at position ${i} that matches the high propensity window ${highPropensityWindows[j].join("")}`);
+                    for (let k = 0; k < windowLength; k++) {
+                        highlightedSequence.push(i + k);
+                    }
+                }
+            }
         }
     };
 
     //Example output for now
     res.json({
-        result: `Predicted alpha-sheet content for the sequence "${sequence}" is 42%.`
+        sequence: sequenceArray,
+        highlightedAreas: highlightedSequence
     });
 });

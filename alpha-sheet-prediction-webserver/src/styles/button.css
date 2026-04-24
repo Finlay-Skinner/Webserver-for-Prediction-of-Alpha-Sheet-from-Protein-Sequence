@@ -29,6 +29,23 @@ button:active {
     font-size: 18px;
 }
 
+.shiftButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: white;
+    color: black;
+    width: 45px;
+    height: 35px;
+    font-size: 18px;
+}
+
+.shiftButton:hover {
+    background-color: lightgray;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+}
+
 .displayGraph {
     background-color: #AF86AE;
     display: flex;

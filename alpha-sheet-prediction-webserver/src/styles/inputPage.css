@@ -38,10 +38,28 @@
     padding: 25px;
     background-color: #C7E7E0;
     width: 50%;
-    height: 75px;
+    height: 60px;
     margin-bottom: 25px;
     border-radius: 10px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.inputOptions {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    font-size: 12px;
+}
+
+.selectors {
+    height: 40%;
+}
+
+.titleAndSelector {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    gap: 5px;
 }
 
 .textBox {
@@ -81,6 +99,101 @@
     border-radius: 5px;
 }
 
+.outputTextBox {
+    width: 97%;
+    height: 35%;
+    margin: 20px;
+    display: flex;
+    align-items: center;
+    background-color: #ebf7f4;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.outputTextArea {
+    width: 80%;
+    height: 60%;
+    margin: 1%;
+    padding: 1%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background-color: white;
+}
+
+.windowControl {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10%;
+    width: 15%;
+    margin: 1%;
+}
+
+.windowBox {
+    width: 65%;
+    height: 40%;
+    background-color: white;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.windowControlButton {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 10%;
+}
+
+.outputPropBox {
+    width: 35%;
+    height: 35%;
+    margin: auto;
+    background-color: #ebf7f4;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.outputPropArea {
+    width: 95%;
+    margin: 2.5%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 10px;
+    background-color: white;
+}
+
+.outputTextTitle {
+    font-weight: bold;
+    margin: 10px;
+    padding-top: 1%;
+}
+
+.outputText {
+    font-size: 18px;
+    line-height: 1.5;
+    margin: 10px;
+    overflow-y: auto;
+}
+
+.highPropensity {
+    color: red;
+    font-weight: bold;
+}
+
+.propTextTitle {
+    font-weight: bold;
+    margin: 5px;
+    font-size: 18px;
+    padding-top: 1%;
+}
+
 .outputInteraction {
     display: flex;
     align-items: center;
@@ -90,8 +203,8 @@
 }
 
 .downloadIcon {
-    width: 30px;
-    height: 30px;
+    width: 35px;
+    height: 35px;
     cursor: pointer;
 }
 
