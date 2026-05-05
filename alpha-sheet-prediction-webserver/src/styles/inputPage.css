@@ -87,7 +87,7 @@
     padding-top: 15px;
     background-color: #C7E7E0;
     width: 70%;
-    height: 350px;
+    height: 390px;
     border-radius: 10px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 }
@@ -118,9 +118,21 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 10px;
+    border-radius: 5px;
     background-color: white;
 }
+
+/* .slidingBox {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translateY(-50%);
+    width: 10%;
+    height: 10%;
+    border: 1px solid black;
+    border-radius: 6px;
+    z-index: 10;
+} */
 
 .windowControl {
     display: flex;
@@ -133,7 +145,7 @@
 }
 
 .windowBox {
-    width: 65%;
+    width: 86%;
     height: 40%;
     background-color: white;
     border-radius: 6px;
@@ -154,6 +166,9 @@
     width: 35%;
     height: 35%;
     margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     background-color: #ebf7f4;
     border-radius: 10px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
@@ -163,9 +178,10 @@
     width: 95%;
     margin: 2.5%;
     display: flex;
-    flex-direction: column;
     align-items: center;
-    border-radius: 10px;
+    justify-content: center;
+    flex-direction: column;
+    border-radius: 5px;
     background-color: white;
 }
 
@@ -178,13 +194,16 @@
 .outputText {
     font-size: 18px;
     line-height: 1.5;
-    margin: 10px;
-    overflow-y: auto;
+    margin: 15px;
 }
 
 .highPropensity {
     color: red;
     font-weight: bold;
+}
+
+.currentWindow {
+    background-color: lightgray;
 }
 
 .propTextTitle {

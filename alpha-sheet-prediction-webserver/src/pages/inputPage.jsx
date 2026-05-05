@@ -8,21 +8,10 @@ export default function InputPage() {
     const [proteinSequence, setProteinSequence] = useState("");
     const [predictionResult, setPredictionResult] = useState("");
 
-    const handlePrediction = async () => {
-        const response = await fetch("http://localhost:3001/predict", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({ sequence: proteinSequence })
-        });
+    const [currentWindow, setCurrentWindow] = useState([0]);
+    const [windowPropensity, setWindowPropensity] = useState(0);
 
-        //Log error message if something goes wrong with the prediction request
-        if (!response.ok) {
-            const errorData = await response.json();
-            console.error("Error in prediction:", errorData.error);
-            return;
-        }
+    const handlePrediction = async () => {
 
         //Basic validation for the input sequence
         if (proteinSequence === "") {
@@ -30,7 +19,6 @@ export default function InputPage() {
             return;
         }
 
-        //CHANGE THIS SO IT STOPS THE CALCULATION BEFORE IT HAPPENS IN THE BACKEND RATHER THAN JUST ALERTING THE USER AFTERWARDS
         if (proteinSequence.length < 7) { //CHANGE THIS VALUE WHEN THE DIFFERENT WINDOW LENGTHS IS IMPLEMENTED
             alert("Please enter a protein sequence that is at least 5 amino acids long.");
             return;
@@ -41,8 +29,56 @@ export default function InputPage() {
             return;
         }
 
+        const response = await fetch("http://localhost:3001/predict", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                sequence: proteinSequence,
+                windowLength: 7,
+                threshold: 1.1
+            })
+        });
+
+        //Log error message if something goes wrong with the prediction request
+        if (!response.ok) {
+            const errorData = await response.json();
+            console.error("Error in prediction:", errorData.error);
+            return;
+        }
+
         const data = await response.json();
         setPredictionResult(data);
+
+        setCurrentWindow(data.startingWindow);
+        setWindowPropensity(data.startingPropensity);
+    };
+
+    const shiftWindow = async (direction, currentWindow) => {
+        const response = await fetch("http://localhost:3001/shiftWindow", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                direction: direction,
+                currentWindow: currentWindow,
+                sequence: proteinSequence,
+                windowLength: 7, //MAKE THESE CHANGE WITH THE SELECTION THINGY
+                threshold: 1.1
+            })
+        });
+
+        if (!response.ok) {
+            const errorData = await response.json();
+            console.error("Error in shifting window:", errorData.error);
+            return;
+        }
+
+        const data = await response.json();
+        setCurrentWindow(data.newWindow);
+        setWindowPropensity(data.newPropensity);
     };
 
     return (
@@ -90,36 +126,36 @@ export default function InputPage() {
                             <h2 className="outputTextTitle">Prediction Results</h2>
                             <div className="outputTextBox">
                                 <div className="outputTextArea">
-                                    {/* Display the sequence while highlighting the high proensity areas */}
+                                    {/* Display the sequence while highlighting the high proensity areas and the currently selected window */}
                                     <p className="outputText">{predictionResult ? predictionResult.sequence.map((aa, index) => (
                                         <span
                                             key={index}
-                                            className={predictionResult.highlightedAreas.includes(index) ? "highPropensity" : ""}
+                                            className={[predictionResult.highlightedAreas.includes(index) ? "highPropensity" : "", currentWindow.includes(index) ? "currentWindow" : ""].join(" ")} //MAKE IT SO THIS HIGHLIGHTS THE CURRENT WINDOW EVEN IF ITS A HIGH PROPENSITY
                                         >
                                             {aa}
                                         </span>
                                     )) : "Prediction results will be displayed here after you click the Predict button."}</p>
                                 </div>
                                 <div className="windowControl">
-                                    <p className={"outputTextTitle windowBox"}>Window X</p>
+                                    <p className={"outputTextTitle windowBox"}>Window {currentWindow[0] + 1}</p>
                                     <div className="windowControlButton">
-                                        <Button customButton={"shiftButton"} text="<" onClick={() => alert("Moves the box left a window")} />
-                                        <Button customButton={"shiftButton"} text=">" onClick={() => alert("Moves the box right a window")} />
+                                        <Button customButton={"shiftButton"} text="<" onClick={() => shiftWindow("left", currentWindow)} />
+                                        <Button customButton={"shiftButton"} text=">" onClick={() => shiftWindow("right", currentWindow)} />
                                     </div>
                                 </div>
                             </div>
                             <div className="outputPropBox">
                                 <div className="outputPropArea">
                                     <p className="propTextTitle">Window Propensity:</p>
-                                    <p className="outputText">E.g. 0.75</p>
+                                    <p className="outputText">{windowPropensity === "0" ? "N/A" : windowPropensity}</p>
                                 </div>
                             </div>
                         </div>
 
                         <div className="outputInteraction">
                             <img src={DownloadIcon} alt="Download Icon" className="downloadIcon" onClick={() => alert("Download functionality not implemented yet!")} />
-                            <Button customButton={"displayGraph"} text="Amino Acid Propensity" onClick={() => alert("Graph functionality not implemented yet!")} />
-                            <Button customButton={"displayGraph"} text="CDF" onClick={() => alert("Graph functionality not implemented yet!")} />
+                            <Button customButton={"displayGraph"} text="Amino Acid Propensities" onClick={() => alert("Graph functionality not implemented yet!")} />
+                            <Button customButton={"displayGraph"} text="Graph View" onClick={() => alert("Graph functionality not implemented yet!")} />
                         </div>
                     </section>
                 </div>

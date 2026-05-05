@@ -19,23 +19,19 @@ export default function AboutPage() {
                             <section className="aboutBox">
                                 <h3 className="sectionTitle">HOW IT WORKS</h3>
                                 <div className="aboutText">
-                                    <p>Users can input their protein sequences in the input page, and the server will process the data to predict the presence of alpha-sheet structures. The results will be displayed in a user-friendly format for easy interpretation.</p>
+                                    <p>Users can enter their protein sequences in the input page, and the server will process the data to predict the presence of alpha-sheet structures. The results will be displayed in a user-friendly format for easy interpretation.</p>
                                     <p>In addition to the prediction results, users will have access to various graphs and visualizations that provide insights into the predicted alpha-sheet structures:</p>
                                 </div>
                             </section>
 
                             <ul className="buttonList aboutText">
                                 <li className="buttonListItem">
-                                    <h4>Amino Acid Propensity</h4>
-                                    Visualizes the preference of each amino acid for forming alpha-sheets.
+                                    <h4>Amino Acid Propensities</h4>
+                                    Visualises both the aR and aL propensities for each amino acid in the input sequence, allowing users to identify which residues contribute most to alpha-sheet formation.
                                 </li>
                                 <li className="buttonListItem">
-                                    <h4>CDF</h4>
-                                    Shows how many sequence segments have a given propensity score or lower, letting you see how common high α-sheet–like scores are.
-                                </li>
-                                <li className="buttonListItem">
-                                    <h4>Ramachandran Plot</h4>
-                                    Displays a plot of the phi and psi angles of the given amino acids, indicating which proteins are likely to misfold.
+                                    <h4>Graph View</h4>
+                                    Displays the propensity values for each window in the protein sequence, allowing users to identify regions with high alpha-sheet propensity.
                                 </li>
                             </ul>
 
@@ -49,7 +45,7 @@ export default function AboutPage() {
                             <section className="aboutBox2">
                                 <h3 className="sectionTitle">WHY THIS IS IMPORTANT</h3>
                                 <div className="aboutText">
-                                    <p>Alpha-sheet structures play a crucial role in the folding and function of proteins. Accurate prediction of these structures can provide insights into protein behavior and aid in drug discovery and other applications in biotechnology.</p>
+                                    <p>The ability to accurately predict the formation of the alpha-sheet structure could potentially improve our understanding of how amyloid diseases are formed, allowing us to spot dangerous toxic intermediates before they lead to disease progression.</p>
                                 </div>
                             </section>
                         </div>

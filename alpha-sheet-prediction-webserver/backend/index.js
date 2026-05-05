@@ -65,24 +65,18 @@ const alphaL = new Map([
     ['F', -0.2312]
 ]);
 
-app.post("/predict", (req, res) => {
-    const { sequence } = req.body;
-
+async function calculatePropensities(sequence, windowLength, threshold) {
     const sequenceUpper = sequence.toUpperCase(); //Convert the input to capital letters
     const sequenceArray = sequenceUpper.split(""); //Split the sequence into an array of individual amino acids
 
-    const windowLength = 7; //HAVE AN OPTION TO CHANGE THIS VALUE FOR DIFFERENT WINDOW LENGTHS
-    const CDFCutoff = 1.1; //(2% cutoff) HAVE AN OPTION TO CHANGE THIS VALUE FOR DIFFERENT CDF CUT-OFFS
-
     //Console log all the data for testing purposes
-    // console.log("");
-    // console.log(`Received sequence: ${sequenceUpper}`);
-    // for (let i = 0; i < sequenceArray.length; i++) {
-    //     console.log(`Residue ${i}: Amino Acid ${sequenceArray[i]}, aR Propensity: ${alphaR.get(sequenceArray[i])}, aL Propensity: ${alphaL.get(sequenceArray[i])}`);
-    //     console.log("");
-    // };
+    console.log("");
+    console.log(`Received sequence: ${sequenceUpper}`);
+    for (let i = 0; i < sequenceArray.length; i++) {
+        console.log(`Residue ${i}: Amino Acid ${sequenceArray[i]}, aR Propensity: ${alphaR.get(sequenceArray[i])}, aL Propensity: ${alphaL.get(sequenceArray[i])}`);
+        console.log("");
+    };
 
-    //Sliding window array generation - Stores each window to be processed for prediction
     const slidingWindows = [[]];
 
     //Populates the sliding window array with a number of amino acids in the given sequence equal to the window length
@@ -130,7 +124,6 @@ app.post("/predict", (req, res) => {
         slidingWindowPropensitiesaL[i] = propensity;
     };
 
-    //Compare the aR first propensities and the aL first propensities, taking the largest output of the two for each window
     const finalPropensities = [];
 
     for (let i = 0; i < slidingWindows.length; i++) {
@@ -143,15 +136,41 @@ app.post("/predict", (req, res) => {
 
     const highPropensityWindows = [];
 
-    //Compare the final propensities to the CDF cutoff to determine if the window is predicted to misfold into an alpha-sheet
+    //Compare the final propensities to the threshold cutoff to determine if the window is predicted to misfold into an alpha-sheet
     for (let i = 0; i < finalPropensities.length; i++) {
-        if (finalPropensities[i] >= CDFCutoff) {
+        if (finalPropensities[i] >= threshold) {
             highPropensityWindows.push(slidingWindows[i]);
         }
     };
 
     console.log(sequenceArray);
     console.log("High Propensity Windows:", highPropensityWindows);
+    console.log("Final Propensities:", finalPropensities);
+
+    return {
+        sequenceArray,
+        slidingWindows,
+        highPropensityWindows,
+        finalPropensities
+    };
+};
+
+app.post("/predict", async (req, res) => {
+    const { sequence, windowLength, threshold } = req.body;
+
+    // const windowLength = 7; //ADD ABILITY TO CHANGE THIS
+    // const threshold = 1.1 // AT 2% CURRENTLY, ADD ABILITY TO CHANGE THIS
+
+    const {
+        sequenceArray,
+        slidingWindows,
+        highPropensityWindows,
+        finalPropensities
+    } = await calculatePropensities(sequence, windowLength, threshold);
+
+    console.log("Final Propensities:", finalPropensities);
+    console.log("High Propensity Windows:", highPropensityWindows);
+    console.log("Sequence Array:", sequenceArray);
 
     const startingAminoAcids = new Set();
 
@@ -183,9 +202,54 @@ app.post("/predict", (req, res) => {
         }
     };
 
+    //Assigns the starting window to highlight in the frontend depending on the window length
+    switch (windowLength) {
+        case 5:
+            startingIndex = [0, 1, 2, 3, 4];
+            break;
+        case 7:
+            startingIndex = [0, 1, 2, 3, 4, 5, 6];
+            break;
+        case 9:
+            startingIndex = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+            break;
+    };
+
     //Example output for now
     res.json({
         sequence: sequenceArray,
-        highlightedAreas: highlightedSequence
+        highlightedAreas: highlightedSequence,
+        startingWindow: startingIndex,
+        startingPropensity: finalPropensities[0]
+    });
+});
+
+//Endpoint for shifting the window to the right or left and updating the highlighted area and the window propensity value accordingly
+app.post("/shiftWindow", async (req, res) => {
+    const { direction, currentWindow, sequence, windowLength, threshold } = req.body;
+
+    const {
+        sequenceArray,
+        slidingWindows,
+        highPropensityWindows,
+        finalPropensities
+    } = await calculatePropensities(sequence, windowLength, threshold)
+
+    //ENSURE THAT IT CANNOT SHIFT THE WINDOW BEYOND THE BOUNDS OF THE SEQUENCE
+    if (direction === "right") {
+        for (let i = 0; i < slidingWindows[currentWindow[0]].length; i++) {
+            currentWindow[i] += 1;
+        }
+    } else if (direction === "left") {
+        for (let i = 0; i < slidingWindows[currentWindow[0]].length; i++) {
+            currentWindow[i] -= 1;
+        }
+    };
+
+    const newPropensity = finalPropensities[currentWindow[0]];
+
+    res.json({
+        newWindow: currentWindow,
+        newPropensity: newPropensity
     });
 });
