@@ -221,6 +221,13 @@
     margin: 10px;
 }
 
+.chartContainer {
+    width: 97%;
+    height: 97%;
+    padding: 5px;
+    margin: 10px;
+}
+
 .downloadIcon {
     width: 35px;
     height: 35px;

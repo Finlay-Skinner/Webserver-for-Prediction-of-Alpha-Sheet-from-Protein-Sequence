@@ -3,31 +3,57 @@ import "../styles/inputPage.css";
 import MoleculeIcon from "../assets/molecule.png";
 import DownloadIcon from "../assets/direct-download.png";
 import Button from "../components/button";
+import ValidationMessage from "../components/validationMessage";
+
+import Chart from "chart.js/auto";
+import LineGraph from "../components/propensitiesGraph";
+import { CategoryScale } from "chart.js";
+
+Chart.register(CategoryScale);
 
 export default function InputPage() {
     const [proteinSequence, setProteinSequence] = useState("");
+    const [windowLength, setWindowLength] = useState(7);
+    const [threshold, setThreshold] = useState(2);
+
     const [predictionResult, setPredictionResult] = useState("");
+    const [finalPropensitiesArray, setFinalPropensitiesArray] = useState([]);
+    const [graphLine, setGraphLine] = useState([]);
 
     const [currentWindow, setCurrentWindow] = useState([0]);
     const [windowPropensity, setWindowPropensity] = useState(0);
 
-    const handlePrediction = async () => {
+    const [showGraphView, setShowGraphView] = useState(false);
+    const [validationMessage, setValidationMessage] = useState(false);
+    const [validationText, setValidationText] = useState("");
+    const [validationType, setValidationType] = useState("error");
 
+    const showMessage = (type, text) => {
+        setValidationType(type);
+        setValidationText(text);
+        setValidationMessage(true);
+    };
+
+    const handlePrediction = async () => {
         //Basic validation for the input sequence
         if (proteinSequence === "") {
-            alert("Please enter a protein sequence before clicking Predict.");
-            return;
-        }
-
-        if (proteinSequence.length < 7) { //CHANGE THIS VALUE WHEN THE DIFFERENT WINDOW LENGTHS IS IMPLEMENTED
-            alert("Please enter a protein sequence that is at least 5 amino acids long.");
+            showMessage("warning", "Please enter a protein sequence before clicking Predict.");
             return;
         }
 
         if (!/^[ACDEFGHIKLMNPQRSTVWYacdefghiklmnpqrstvwy]+$/.test(proteinSequence)) {
-            alert("Please enter a valid protein sequence containing only the 20 standard amino acids (ACDEFGHIKLMNPQRSTVWY).");
+            showMessage("warning", "Please enter a valid protein sequence containing only the 20 standard amino acids (ACDEFGHIKLMNPQRSTVWY).");
             return;
         }
+
+        if (proteinSequence.length < windowLength) { //CHANGE THIS VALUE WHEN THE DIFFERENT WINDOW LENGTHS IS IMPLEMENTED
+            showMessage("warning", `Please enter a protein sequence that is at least ${windowLength} amino acids long.`);
+            return;
+        }
+
+        const { finalThreshold } = await determineThreshold();
+        console.log(finalThreshold, "from the API call");
+        setGraphLine(finalThreshold);
 
         const response = await fetch("http://localhost:3001/predict", {
             method: "POST",
@@ -36,8 +62,8 @@ export default function InputPage() {
             },
             body: JSON.stringify({
                 sequence: proteinSequence,
-                windowLength: 7,
-                threshold: 1.1
+                windowLength: windowLength,
+                threshold: finalThreshold
             })
         });
 
@@ -50,12 +76,17 @@ export default function InputPage() {
 
         const data = await response.json();
         setPredictionResult(data);
+        setFinalPropensitiesArray(data.finalPropensities);
 
         setCurrentWindow(data.startingWindow);
         setWindowPropensity(data.startingPropensity);
+
+        showMessage("success", "Prediction complete!");
     };
 
     const shiftWindow = async (direction, currentWindow) => {
+        const { finalThreshold } = await determineThreshold();
+
         const response = await fetch("http://localhost:3001/shiftWindow", {
             method: "POST",
             headers: {
@@ -65,8 +96,8 @@ export default function InputPage() {
                 direction: direction,
                 currentWindow: currentWindow,
                 sequence: proteinSequence,
-                windowLength: 7, //MAKE THESE CHANGE WITH THE SELECTION THINGY
-                threshold: 1.1
+                windowLength: windowLength,
+                threshold: finalThreshold
             })
         });
 
@@ -79,6 +110,68 @@ export default function InputPage() {
         const data = await response.json();
         setCurrentWindow(data.newWindow);
         setWindowPropensity(data.newPropensity);
+    };
+
+    //Determines the threshold value based on the current window length selected
+    const determineThreshold = () => {
+        let finalThreshold;
+
+        switch (threshold) {
+            case 2:
+                switch (windowLength) {
+                    case 5:
+                        finalThreshold = 1.1;
+                        break;
+                    case 7:
+                        finalThreshold = 1.1;
+                        break;
+                    case 9:
+                        finalThreshold = 1.2;
+                        break;
+                    default:
+                        console.error("Error in threshold selection.");
+                };
+                break;
+            case 5:
+                switch (windowLength) {
+                    case 5:
+                        finalThreshold = 0.84;
+                        break;
+                    case 7:
+                        finalThreshold = 0.8;
+                        break;
+                    case 9:
+                        finalThreshold = 0.78;
+                        break;
+                    default:
+                        console.error("Error in threshold selection.");
+                };
+                break;
+            case 10:
+                switch (windowLength) {
+                    case 5:
+                        finalThreshold = 0.59;
+                        break;
+                    case 7:
+                        finalThreshold = 0.56;
+                        break;
+                    case 9:
+                        finalThreshold = 0.47;
+                        break;
+                    default:
+                        console.error("Error in threshold selection.");
+                };
+                break;
+            default:
+                console.error("Error in threshold selection.");
+        };
+
+        return { finalThreshold };
+    };
+
+    //Changes the output view to line graph view
+    const setGraphView = () => {
+        setShowGraphView((prev) => !prev);
     };
 
     return (
@@ -103,7 +196,7 @@ export default function InputPage() {
                         <section className="inputOptions">
                             <div className="titleAndSelector">
                                 <p>Window Length:</p>
-                                <select className="selectors" defaultValue={"7"}>
+                                <select className="selectors" name="windowLength" defaultValue={"7"} onChange={(e) => setWindowLength(parseInt(e.target.value))}>
                                     <option value="5">5</option>
                                     <option value="7">7</option>
                                     <option value="9">9</option>
@@ -112,8 +205,10 @@ export default function InputPage() {
 
                             <div className="titleAndSelector">
                                 <p>Threshold:</p>
-                                <select className="selectors" defaultValue={"1.1"}>
-                                    <option value="1.1">2%</option>
+                                <select className="selectors" name="threshold" defaultValue={"2"} onChange={(e) => setThreshold(parseInt(e.target.value))}>
+                                    <option value="2">2%</option>
+                                    <option value="5">5%</option>
+                                    <option value="10">10%</option>
                                 </select>
                             </div>
                         </section>
@@ -123,42 +218,61 @@ export default function InputPage() {
                     {/* The results of the prediction */}
                     <section className="outputBox">
                         <div className="outputArea">
-                            <h2 className="outputTextTitle">Prediction Results</h2>
-                            <div className="outputTextBox">
-                                <div className="outputTextArea">
-                                    {/* Display the sequence while highlighting the high proensity areas and the currently selected window */}
-                                    <p className="outputText">{predictionResult ? predictionResult.sequence.map((aa, index) => (
-                                        <span
-                                            key={index}
-                                            className={[predictionResult.highlightedAreas.includes(index) ? "highPropensity" : "", currentWindow.includes(index) ? "currentWindow" : ""].join(" ")} //MAKE IT SO THIS HIGHLIGHTS THE CURRENT WINDOW EVEN IF ITS A HIGH PROPENSITY
-                                        >
-                                            {aa}
-                                        </span>
-                                    )) : "Prediction results will be displayed here after you click the Predict button."}</p>
-                                </div>
-                                <div className="windowControl">
-                                    <p className={"outputTextTitle windowBox"}>Window {currentWindow[0] + 1}</p>
-                                    <div className="windowControlButton">
-                                        <Button customButton={"shiftButton"} text="<" onClick={() => shiftWindow("left", currentWindow)} />
-                                        <Button customButton={"shiftButton"} text=">" onClick={() => shiftWindow("right", currentWindow)} />
+                            {!showGraphView &&
+                                <h2 className="outputTextTitle">Prediction Results</h2>}
+
+                            {/* Displays the string-based output */}
+                            {!showGraphView &&
+                                <div className="outputTextBox">
+                                    <div className="outputTextArea">
+                                        {/* Display the sequence while highlighting the high proensity areas and the currently selected window */}
+                                        <p className="outputText">{predictionResult ? predictionResult.sequence.map((aa, index) => (
+                                            <span
+                                                key={index}
+                                                className={[predictionResult.highlightedAreas.includes(index) ? "highPropensity" : "", currentWindow.includes(index) ? "currentWindow" : ""].join(" ")}
+                                            >
+                                                {aa}
+                                            </span>
+                                        )) : "Prediction results will be displayed here after you click the Predict button."}</p>
                                     </div>
-                                </div>
-                            </div>
-                            <div className="outputPropBox">
-                                <div className="outputPropArea">
-                                    <p className="propTextTitle">Window Propensity:</p>
-                                    <p className="outputText">{windowPropensity === "0" ? "N/A" : windowPropensity}</p>
-                                </div>
-                            </div>
+                                    <div className="windowControl">
+                                        <p className={"outputTextTitle windowBox"}>Window {currentWindow[0] + 1}</p>
+                                        <div className="windowControlButton">
+                                            <Button customButton={"shiftButton"} text="<" onClick={() => shiftWindow("left", currentWindow)} />
+                                            <Button customButton={"shiftButton"} text=">" onClick={() => shiftWindow("right", currentWindow)} />
+                                        </div>
+                                    </div>
+                                </div>}
+
+                            {!showGraphView &&
+                                <div className="outputPropBox">
+                                    <div className="outputPropArea">
+                                        <p className="propTextTitle">Window Propensity:</p>
+                                        <p className="outputText">{windowPropensity === 0 ? "N/A" : `${windowPropensity} | Threshold: ${graphLine}`}</p>
+                                    </div>
+                                </div>}
+
+                            {/* Displays the line graph version of the output */}
+                            {showGraphView &&
+                                <div className="chartContainer">
+                                    <LineGraph chartData={finalPropensitiesArray} threshold={graphLine} />
+                                </div>}
                         </div>
 
                         <div className="outputInteraction">
                             <img src={DownloadIcon} alt="Download Icon" className="downloadIcon" onClick={() => alert("Download functionality not implemented yet!")} />
                             <Button customButton={"displayGraph"} text="Amino Acid Propensities" onClick={() => alert("Graph functionality not implemented yet!")} />
-                            <Button customButton={"displayGraph"} text="Graph View" onClick={() => alert("Graph functionality not implemented yet!")} />
+                            <Button customButton={"displayGraph"} text="Graph View" onClick={() => setGraphView()} />
                         </div>
                     </section>
                 </div>
+
+                <ValidationMessage
+                    visible={validationMessage}
+                    type={validationType}
+                    message={validationText}
+                    onHide={() => setValidationMessage(false)}
+                />
             </main>
         </div>
     );

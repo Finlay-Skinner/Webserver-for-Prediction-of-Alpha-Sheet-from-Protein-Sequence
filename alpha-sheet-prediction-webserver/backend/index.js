@@ -128,9 +128,9 @@ async function calculatePropensities(sequence, windowLength, threshold) {
 
     for (let i = 0; i < slidingWindows.length; i++) {
         if (slidingWindowPropensitiesaR[i] > slidingWindowPropensitiesaL[i]) {
-            finalPropensities[i] = slidingWindowPropensitiesaR[i];
+            finalPropensities[i] = Math.round(slidingWindowPropensitiesaR[i] * 1000) / 1000;
         } else {
-            finalPropensities[i] = slidingWindowPropensitiesaL[i];
+            finalPropensities[i] = Math.round(slidingWindowPropensitiesaL[i] * 1000) / 1000;
         }
     };
 
@@ -157,9 +157,6 @@ async function calculatePropensities(sequence, windowLength, threshold) {
 
 app.post("/predict", async (req, res) => {
     const { sequence, windowLength, threshold } = req.body;
-
-    // const windowLength = 7; //ADD ABILITY TO CHANGE THIS
-    // const threshold = 1.1 // AT 2% CURRENTLY, ADD ABILITY TO CHANGE THIS
 
     const {
         sequenceArray,
@@ -220,7 +217,8 @@ app.post("/predict", async (req, res) => {
         sequence: sequenceArray,
         highlightedAreas: highlightedSequence,
         startingWindow: startingIndex,
-        startingPropensity: finalPropensities[0]
+        startingPropensity: finalPropensities[0],
+        finalPropensities: finalPropensities
     });
 });
 
