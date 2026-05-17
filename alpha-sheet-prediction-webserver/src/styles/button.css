@@ -25,7 +25,7 @@ button:active {
     align-items: center;
     justify-content: center;
     width: 15%;
-    height: 40%;
+    height: 75%;
     font-size: 18px;
 }
 
@@ -47,7 +47,7 @@ button:active {
 }
 
 .displayGraph {
-    background-color: #AF86AE;
+    background-color: #AF8786;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -58,7 +58,7 @@ button:active {
 }
 
 .displayGraph:hover {
-    background-color: #9B6799;
+    background-color: #9B6967;
     box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3);
     cursor: pointer;
 }

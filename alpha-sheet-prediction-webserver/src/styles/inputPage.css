@@ -23,12 +23,17 @@
     margin: 0px;
 }
 
+:root {
+    --font-scale: 1;
+}
+
 .inputPageContent {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
+    font-size: calc(16px * var(--font-scale));
 }
 
 .inputForm {
@@ -38,7 +43,7 @@
     padding: 25px;
     background-color: #C7E7E0;
     width: 50%;
-    height: 60px;
+    height: 70px;
     margin-bottom: 25px;
     border-radius: 10px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
@@ -48,11 +53,31 @@
     display: flex;
     justify-content: center;
     flex-direction: column;
-    font-size: 12px;
+    font-size: 0.75em;
+    background-color: white;
+    border-radius: 10px;
+    padding: 0 5px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.selectorText {
+    font-weight: bold;
 }
 
 .selectors {
-    height: 40%;
+    background: #ffffff;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 5px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #333;
+    cursor: pointer;
+}
+
+.selectors:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 .titleAndSelector {
@@ -70,7 +95,7 @@
     flex: 1;
     resize: none;
     border: none;
-    font-size: 16px;
+    font-size: 1em;
     border-radius: 5px;
 }
 
@@ -116,23 +141,17 @@
     margin: 1%;
     padding: 1%;
     display: flex;
-    align-items: center;
-    justify-content: center;
+    align-items: flex-start;
+    justify-content: flex-start;
     border-radius: 5px;
     background-color: white;
-}
 
-/* .slidingBox {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translateY(-50%);
-    width: 10%;
-    height: 10%;
-    border: 1px solid black;
-    border-radius: 6px;
-    z-index: 10;
-} */
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
 
 .windowControl {
     display: flex;
@@ -192,7 +211,7 @@
 }
 
 .outputText {
-    font-size: 18px;
+    font-size: 1.125em;
     line-height: 1.5;
     margin: 15px;
 }
@@ -209,7 +228,7 @@
 .propTextTitle {
     font-weight: bold;
     margin: 5px;
-    font-size: 18px;
+    font-size: 1.125em;
     padding-top: 1%;
 }
 
@@ -226,19 +245,4 @@
     height: 97%;
     padding: 5px;
     margin: 10px;
-}
-
-.downloadIcon {
-    width: 35px;
-    height: 35px;
-    cursor: pointer;
-}
-
-.downloadIcon:hover {
-    opacity: 0.6;
-}
-
-.downloadIcon:active {
-    transform: scale(0.9);
-    opacity: 0.7;
 }

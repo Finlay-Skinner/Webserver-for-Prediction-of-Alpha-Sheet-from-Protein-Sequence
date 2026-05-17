@@ -1,8 +1,10 @@
 .navBar {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: stretch;
     background-color: #86AEAF;
+    position: relative;
+    height: 60px
 }
 
 .navBar-Left ul {
@@ -32,6 +34,7 @@ ul li a.active {
 .navBar-Right {
     display: flex;
     align-items: center;
+    height: 100%;
 }
 
 ul {

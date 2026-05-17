@@ -1,7 +1,6 @@
 import { useState } from "react";
 import "../styles/inputPage.css";
 import MoleculeIcon from "../assets/molecule.png";
-import DownloadIcon from "../assets/direct-download.png";
 import Button from "../components/button";
 import ValidationMessage from "../components/validationMessage";
 
@@ -46,7 +45,7 @@ export default function InputPage() {
             return;
         }
 
-        if (proteinSequence.length < windowLength) { //CHANGE THIS VALUE WHEN THE DIFFERENT WINDOW LENGTHS IS IMPLEMENTED
+        if (proteinSequence.length < windowLength) {
             showMessage("warning", `Please enter a protein sequence that is at least ${windowLength} amino acids long.`);
             return;
         }
@@ -195,7 +194,7 @@ export default function InputPage() {
                         />
                         <section className="inputOptions">
                             <div className="titleAndSelector">
-                                <p>Window Length:</p>
+                                <p className="selectorText">WINDOW LENGTH:</p>
                                 <select className="selectors" name="windowLength" defaultValue={"7"} onChange={(e) => setWindowLength(parseInt(e.target.value))}>
                                     <option value="5">5</option>
                                     <option value="7">7</option>
@@ -204,7 +203,7 @@ export default function InputPage() {
                             </div>
 
                             <div className="titleAndSelector">
-                                <p>Threshold:</p>
+                                <p className="selectorText">THRESHOLD:</p>
                                 <select className="selectors" name="threshold" defaultValue={"2"} onChange={(e) => setThreshold(parseInt(e.target.value))}>
                                     <option value="2">2%</option>
                                     <option value="5">5%</option>
@@ -260,8 +259,6 @@ export default function InputPage() {
                         </div>
 
                         <div className="outputInteraction">
-                            <img src={DownloadIcon} alt="Download Icon" className="downloadIcon" onClick={() => alert("Download functionality not implemented yet!")} />
-                            <Button customButton={"displayGraph"} text="Amino Acid Propensities" onClick={() => alert("Graph functionality not implemented yet!")} />
                             <Button customButton={"displayGraph"} text="Graph View" onClick={() => setGraphView()} />
                         </div>
                     </section>

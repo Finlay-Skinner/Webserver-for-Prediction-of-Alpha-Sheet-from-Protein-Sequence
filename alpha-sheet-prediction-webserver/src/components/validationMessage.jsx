@@ -10,6 +10,7 @@ export default function ValidationMessage({
 }) {
     const [show, setShow] = useState(false);
 
+    //Interchangeable message colours, can be used for successes, warnings or errors
     const backgroundColor = {
         error: "#ff0015ff",
         warning: "#ff9100ff",
@@ -29,7 +30,7 @@ export default function ValidationMessage({
             //Wait for fade-out animation to finish before notifying parent
             const cleanupTimer = setTimeout(() => {
                 onHide && onHide();
-            }, 400);
+            }, 150);
 
             return () => clearTimeout(cleanupTimer);
         }, duration);

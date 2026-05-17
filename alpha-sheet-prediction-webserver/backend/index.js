@@ -1,8 +1,25 @@
 const express = require("express");
 const cors = require("cors");
+const helmet = require("helmet");
 const app = express();
 
 app.use(cors());
+
+app.use(helmet());
+
+//Sets HTTPS headers appropriately to avoid a lot of common attacks
+app.use(helmet.contentSecurityPolicy({
+    directives: {
+        defaultSrc: ["'self'"], //Only allows things from the server to run
+        scriptSrc: ["'self'", "https://cdn.jsdelivr.net"], //Only JS files hosted on the server are allowed, alongside DOMpurify 
+        styleSrc: ["'self'", "https://cdnjs.cloudflare.com"], //No malicious CSS
+        imgSrc: ["'self'", "data:"], //No malicious images allowed
+        fontSrc: ["'self'", "https://cdnjs.cloudflare.com"], //Allows fonts to be loaded still
+        connectSrc: ["'self'"], //Only allows API calls from the server
+        objectSrc: ["'none'"], //Blocks plugins
+        frameAncestors: ["'none'"], //Prevents clickjacking by not allowing invisible buttons
+    },
+}));
 
 app.use(express.json());
 
@@ -183,14 +200,12 @@ app.post("/predict", async (req, res) => {
     //Finds the window in the sequence and highlights it in the frontend
     for (let i = 0; i < sequenceArray.length; i++) {
         if (startingAminoAcids.has(sequenceArray[i])) {
-            console.log(`Found a starting amino acid for a high propensity window at position ${i}: ${sequenceArray[i]}`);
             for (let j = 0; j < highPropensityWindows.length; j++) {
                 const tempWindow = ([]);
                 for (let k = 0; k < windowLength; k++) {
                     tempWindow.push(sequenceArray[i + k]);
                 };
                 if (tempWindow.join("") === highPropensityWindows[j].join("")) {
-                    console.log(`Found a corresponding window ${tempWindow.join("")} at position ${i} that matches the high propensity window ${highPropensityWindows[j].join("")}`);
                     for (let k = 0; k < windowLength; k++) {
                         highlightedSequence.push(i + k);
                     }
@@ -212,7 +227,6 @@ app.post("/predict", async (req, res) => {
             break;
     };
 
-    //Example output for now
     res.json({
         sequence: sequenceArray,
         highlightedAreas: highlightedSequence,
@@ -233,12 +247,30 @@ app.post("/shiftWindow", async (req, res) => {
         finalPropensities
     } = await calculatePropensities(sequence, windowLength, threshold)
 
-    //ENSURE THAT IT CANNOT SHIFT THE WINDOW BEYOND THE BOUNDS OF THE SEQUENCE
+    //First and last valid windows
+    const windowStart = currentWindow[0];
+    const lastValidWindowStart = slidingWindows.length - 1;
+
     if (direction === "right") {
+        //If the next window along is beyond the bounds of the sequence, do nothing
+        if (windowStart >= lastValidWindowStart) {
+            return res.json({
+                newWindow: currentWindow,
+                newPropensity: finalPropensities[windowStart]
+            });
+        }
         for (let i = 0; i < slidingWindows[currentWindow[0]].length; i++) {
             currentWindow[i] += 1;
         }
+
     } else if (direction === "left") {
+        //Same bound checker as the right one uses
+        if (windowStart <= 0) {
+            return res.json({
+                newWindow: currentWindow,
+                newPropensity: finalPropensities[windowStart]
+            });
+        }
         for (let i = 0; i < slidingWindows[currentWindow[0]].length; i++) {
             currentWindow[i] -= 1;
         }
