@@ -28,11 +28,19 @@ app.get("/", (req, res) => {
     res.send("Backend is running");
 });
 
+// const PORT = process.env.PORT || 3001;
+// app.listen(PORT, () => {
+//     console.log(`Server is running on port ${PORT}`);
+//     console.log("Press CTRL+C to stop the server");
+// });
+
 const PORT = process.env.PORT || 3001;
-app.listen(PORT, () => {
-    console.log(`Server is running on port ${PORT}`);
-    console.log("Press CTRL+C to stop the server");
-});
+if (process.env.NODE_ENV !== "test") {
+    app.listen(PORT, () => {
+        console.log(`Server is running on port ${PORT}`);
+        console.log("Press CTRL+C to stop the server");
+    });
+}
 
 //Map for predefined propensity values for each amino acid for the aR region
 const alphaR = new Map([
@@ -283,3 +291,5 @@ app.post("/shiftWindow", async (req, res) => {
         newPropensity: newPropensity
     });
 });
+
+module.exports = app;
