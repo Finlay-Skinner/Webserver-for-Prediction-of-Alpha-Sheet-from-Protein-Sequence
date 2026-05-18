@@ -94,13 +94,13 @@ async function calculatePropensities(sequence, windowLength, threshold) {
     const sequenceUpper = sequence.toUpperCase(); //Convert the input to capital letters
     const sequenceArray = sequenceUpper.split(""); //Split the sequence into an array of individual amino acids
 
-    //Console log all the data for testing purposes
-    console.log("");
-    console.log(`Received sequence: ${sequenceUpper}`);
-    for (let i = 0; i < sequenceArray.length; i++) {
-        console.log(`Residue ${i}: Amino Acid ${sequenceArray[i]}, aR Propensity: ${alphaR.get(sequenceArray[i])}, aL Propensity: ${alphaL.get(sequenceArray[i])}`);
-        console.log("");
-    };
+    // //Console log all the data for testing purposes
+    // console.log("");
+    // console.log(`Received sequence: ${sequenceUpper}`);
+    // for (let i = 0; i < sequenceArray.length; i++) {
+    //     console.log(`Residue ${i}: Amino Acid ${sequenceArray[i]}, aR Propensity: ${alphaR.get(sequenceArray[i])}, aL Propensity: ${alphaL.get(sequenceArray[i])}`);
+    //     console.log("");
+    // };
 
     const slidingWindows = [[]];
 
@@ -113,11 +113,11 @@ async function calculatePropensities(sequence, windowLength, threshold) {
         }
     };
 
-    //Console log the sliding windows for testing purposes
-    console.log("Generated sliding windows:");
-    for (let i = 0; i < slidingWindows.length; i++) {
-        console.log(`Window ${i}: ${slidingWindows[i].join("")}`);
-    };
+    // //Console log the sliding windows for testing purposes
+    // console.log("Generated sliding windows:");
+    // for (let i = 0; i < slidingWindows.length; i++) {
+    //     console.log(`Window ${i}: ${slidingWindows[i].join("")}`);
+    // };
 
     const slidingWindowPropensitiesaR = [];
     const slidingWindowPropensitiesaL = [];
@@ -168,9 +168,9 @@ async function calculatePropensities(sequence, windowLength, threshold) {
         }
     };
 
-    console.log(sequenceArray);
-    console.log("High Propensity Windows:", highPropensityWindows);
-    console.log("Final Propensities:", finalPropensities);
+    // console.log(sequenceArray);
+    // console.log("High Propensity Windows:", highPropensityWindows);
+    // console.log("Final Propensities:", finalPropensities);
 
     return {
         sequenceArray,
@@ -190,9 +190,9 @@ app.post("/predict", async (req, res) => {
         finalPropensities
     } = await calculatePropensities(sequence, windowLength, threshold);
 
-    console.log("Final Propensities:", finalPropensities);
-    console.log("High Propensity Windows:", highPropensityWindows);
-    console.log("Sequence Array:", sequenceArray);
+    // console.log("Final Propensities:", finalPropensities);
+    // console.log("High Propensity Windows:", highPropensityWindows);
+    // console.log("Sequence Array:", sequenceArray);
 
     const startingAminoAcids = new Set();
 
@@ -201,7 +201,7 @@ app.post("/predict", async (req, res) => {
         startingAminoAcids.add(highPropensityWindows[i][0]);
     };
 
-    console.log(startingAminoAcids);
+    // console.log(startingAminoAcids);
 
     const highlightedSequence = [];
 

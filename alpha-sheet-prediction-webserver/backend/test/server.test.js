@@ -66,22 +66,22 @@ describe("POST /predict — parameter sweep", () => {
 
                         const body = res.body;
 
-                        // Sequence integrity
+                        //Sequence integrity
                         expect(body.sequence.join("")).to.equal(sequence.toUpperCase());
 
-                        // Sliding window count check
+                        //Sliding window count check
                         const expectedWindows = sequence.length - windowLength + 1;
                         expect(body.finalPropensities.length).to.equal(expectedWindows);
 
-                        // Starting window length check
+                        //Starting window length check
                         expect(body.startingWindow.length).to.equal(windowLength);
 
-                        // Propensities must be numbers
+                        //Propensities must be numbers
                         body.finalPropensities.forEach(p => {
                             expect(p).to.be.a("number");
                         });
 
-                        // Highlighted indices must be within bounds
+                        //Highlighted indices must be within bounds
                         body.highlightedAreas.forEach(i => {
                             expect(i).to.be.at.least(0);
                             expect(i).to.be.below(sequence.length);
