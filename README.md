@@ -19,11 +19,9 @@ The user is able to input a protein sequence and adjust the size of the window l
 ## Installation
 
 ### 1. Install frontend dependencies
-cd alpha-sheet-prediction-webserver (I know...I'm sorry it's so wordy)
 npm install
 
 ### 2. Install backend dependencies
-cd alpha-sheet-prediction-webserver
 cd backend
 npm install
 
@@ -32,18 +30,15 @@ npm install
 ### 1. Start the frontend
 on one terminal
 
-cd alpha-sheet-prediction-webserver
 npm start
 
 ### 2. Start the backend
 on a second terminal
 
-cd alpha-sheet-prediction-webserver
 cd backend
 node index.js
 
 ## Running the Mocha Tests
-cd alpha-sheet-prediction-webserver
 cd backend
 npm run test:backend
 
